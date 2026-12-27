@@ -1,198 +1,128 @@
-# 🔍 AI-Based Manufacturing Defect Detection using Deep Learning
+<div align="center">
 
-[![Python](https://img.shields.io/badge/Python-3.11-blue?logo=python)](https://www.python.org/)
-[![TensorFlow](https://img.shields.io/badge/TensorFlow-2.19-orange?logo=tensorflow)](https://www.tensorflow.org/)
-[![Streamlit](https://img.shields.io/badge/Streamlit-Deployed-red?logo=streamlit)](https://streamlit.io/)
-[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+# 🔍 AI-Based Manufacturing Defect Detection
 
-## 🌐 Live Demo
+**Classifying steel surface defects with a Convolutional Neural Network**
 
-🚀 **Try the Application Here:**
+[![Python](https://img.shields.io/badge/Python-3.11-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![TensorFlow](https://img.shields.io/badge/TensorFlow-2.19-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white)](https://www.tensorflow.org/)
+[![Streamlit](https://img.shields.io/badge/Streamlit-App-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://ai-based-manufacturing-defect-detection-ai.streamlit.app/)
 
-**https://ai-based-manufacturing-defect-detection-ai.streamlit.app/**
+### [🚀 Try the live demo](https://ai-based-manufacturing-defect-detection-ai.streamlit.app/)
 
----
+<img src="assets/app-preview.png" alt="Home screen of the defect detection app" width="850">
 
-# 📌 Project Overview
-
-AI-Based Manufacturing Defect Detection is a Deep Learning application that automatically identifies surface defects in steel sheets using a Convolutional Neural Network (CNN).
-
-The model is trained on the **NEU Surface Defect Database (NEU-DET)** and classifies uploaded steel surface images into one of six manufacturing defect categories.
-
-The application is deployed using **Streamlit Cloud**, enabling real-time defect detection through a clean and interactive web interface.
+</div>
 
 ---
 
-# 🎯 Features
+## 📌 Overview
 
-- 🔍 Detects manufacturing defects from steel surface images
-- 🧠 CNN-based Deep Learning model
-- 📷 Image upload interface
-- ⚡ Real-time prediction
-- 📊 Prediction confidence score
-- ⏱ Fast inference time
-- 📈 Probability distribution visualization
-- ☁️ Deployed on Streamlit Cloud
-- 📥 Automatic model download using Google Drive
+This app identifies surface defects in steel sheets. Upload an image and a CNN trained on the **NEU Surface Defect Database (NEU-DET)** assigns it to one of six defect classes.
 
----
+## ✨ Features
 
-# 🏭 Supported Defect Classes
+| | Feature | What it does |
+|:-:|---|---|
+| 🔬 | **Instant classification** | Scores all six defect types |
+| 🔥 | **Grad-CAM heatmap** | Shows which areas influenced the prediction |
+| 📂 | **Batch upload** | Inspects several images at once |
+| 🚦 | **Confidence flags** | Marks predictions under 70% for manual review |
+| 📄 | **CSV report** | Downloads the inspection results |
+| 📊 | **Performance view** | Per-class recall and confusion matrix |
 
-- Crazing
-- Inclusion
-- Patches
-- Pitted Surface
-- Rolled-in Scale
-- Scratches
+## 🏭 Defect classes
 
----
+| Class | Description |
+|---|---|
+| 🕸️ Crazing | Fine surface cracks |
+| 🪨 Inclusion | Foreign material trapped in steel |
+| 🧩 Patches | Irregular patch-like defects |
+| 🕳️ Pitted Surface | Small pits on the surface |
+| 🔥 Rolled-in Scale | Oxide scale rolled into the surface |
+| ✂️ Scratches | Linear surface scratches |
 
-# 🧠 Deep Learning Pipeline
+## 🧠 How it works
 
-```
-Steel Surface Image
-        │
-        ▼
-Image Upload
-        │
-        ▼
-Image Preprocessing
-(224 × 224 RGB)
-        │
-        ▼
-CNN Model
-(TensorFlow / Keras)
-        │
-        ▼
-Softmax Classification
-        │
-        ▼
-Prediction + Confidence Score
+```mermaid
+flowchart LR
+    A[Steel image] --> B[Resize to 224×224<br>scale to 0-1]
+    B --> C[Conv2D<br>32 filters, 3×3]
+    C --> D[Max pooling<br>2×2]
+    D --> E[Flatten]
+    E --> F[Dense 128<br>ReLU]
+    F --> G[Softmax<br>6 classes]
 ```
 
----
+**Training:** Adam optimiser, sparse categorical cross-entropy, 10 epochs, batch size 32. The 1,440 images (240 per class) were split 80/20 into 1,152 for training and 288 for validation.
 
-# 📂 Dataset
+## 📊 Results
 
-**Dataset:** NEU Surface Defect Database (NEU-DET)
+**Validation accuracy: 83.3%**
 
-- 6 defect categories
-- Grayscale steel surface images
-- Widely used benchmark dataset for industrial defect detection
+| Class | Precision | Recall | F1 |
+|---|---:|---:|---:|
+| Crazing | 0.93 | 0.81 | 0.87 |
+| Inclusion | 0.63 | 0.85 | 0.73 |
+| Patches | 0.83 | 0.90 | 0.86 |
+| Pitted Surface | 0.88 | 0.90 | 0.89 |
+| Rolled-in Scale | 0.96 | 1.00 | 0.98 |
+| Scratches | 0.87 | 0.54 | 0.67 |
 
----
+> **Main weakness:** 21 of 48 scratch images were classified as inclusion.
 
-# 🛠 Tech Stack
+### Limitations
 
-- Python
-- TensorFlow
-- Keras
-- Streamlit
-- NumPy
-- Pandas
-- Pillow
-- Matplotlib
-- Scikit-learn
-- gdown
+- Results come from a validation split, not a separate unseen test set.
+- There is no "defect-free" class, so every image receives one of the six labels.
+- This is an educational project and is not validated for production inspection.
 
----
+## 🚀 Run it locally
 
-# 📊 Model Information
-
-| Parameter | Value |
-|-----------|-------|
-| Model | Convolutional Neural Network (CNN) |
-| Framework | TensorFlow / Keras |
-| Dataset | NEU-DET |
-| Image Size | 224 × 224 |
-| Validation Accuracy | **83.3%** |
-
----
-
-# 📸 Application Preview
-
-### Home Page
-
-Upload a steel surface image and receive an instant prediction with confidence score and probability distribution.
-
----
-
-# 📁 Project Structure
-
+```bash
+git clone https://github.com/Ojas4git/AI-Based-Manufacturing-Defect-Detection.git
+cd AI-Based-Manufacturing-Defect-Detection
+pip install -r requirements.txt
+streamlit run app.py
 ```
+
+Use Python 3.11. The trained model downloads from Google Drive on first use.
+
+## 📂 Project structure
+
+```text
 AI-Based-Manufacturing-Defect-Detection/
-│
+├── .streamlit/
+│   └── config.toml
+├── assets/
+│   └── app-preview.png
 ├── app.py
 ├── requirements.txt
 ├── runtime.txt
-├── manufacturing_defect_cnn.keras
 ├── AI-Based Manufacturing Defect Detection using Deep Learning.ipynb
 └── README.md
 ```
 
----
+## 🛠️ Tech stack
 
-# 🚀 Installation
+Python · TensorFlow / Keras · Streamlit · NumPy · Pandas · Pillow · OpenCV · scikit-learn · gdown
 
-Clone the repository
+## 🔮 Future improvements
 
-```bash
-git clone https://github.com/Ojas4git/AI-Based-Manufacturing-Defect-Detection.git
-```
-
-Move into the project directory
-
-```bash
-cd AI-Based-Manufacturing-Defect-Detection
-```
-
-Install dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-Run the Streamlit application
-
-```bash
-streamlit run app.py
-```
+- [ ] Transfer learning with EfficientNet or ResNet
+- [ ] Data augmentation, especially to separate scratches from inclusions
+- [ ] A separate test set
+- [ ] A "defect-free" class
+- [ ] REST API deployment
 
 ---
 
-# 📈 Sample Output
+<div align="center">
 
-- ✅ Predicted Defect
-- ✅ Confidence Score
-- ✅ Inference Time
-- ✅ Probability Distribution
-- ✅ Defect Description
+**Ojas Savkar** · Mechanical Engineering Undergraduate · AI & Deep Learning
 
----
+[GitHub](https://github.com/Ojas4git)
 
-# 💡 Future Improvements
+⭐ If you found this project useful, consider giving it a star.
 
-- Transfer Learning using EfficientNet or ResNet
-- Explainable AI (Grad-CAM)
-- Batch Image Prediction
-- PDF Prediction Reports
-- REST API Deployment
-- Mobile-Friendly Interface
-
----
-
-# 👨‍💻 Developer
-
-**Ojas Savkar**
-
-Mechanical Engineering Undergraduate | Artificial Intelligence | Deep Learning
-
-GitHub:
-https://github.com/Ojas4git
-
----
-
-# ⭐ If you found this project useful
-
-Please consider giving the repository a **Star ⭐**
+</div>
